@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="InstaSOS — A smart emergency safety platform designed for women safety. Send instant SOS alerts with one tap.">
+  <title>InstaSOS — Instant Emergency Safety</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚨</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>InstaSOS</h1>
+    <div class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <nav id="mainNav">
+      <a href="index.html" class="active">Home</a>
+      <a href="problem.html">Problem</a>
+      <a href="solution.html">Solution</a>
+      <a href="feature.html">Features</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Women Safety Platform
+    </div>
+
+    <h2>Your Safety,<br><span class="highlight">One Tap Away</span></h2>
+
+    <p>
+      InstaSOS is a smart emergency safety platform designed to protect women 
+      with instant SOS alerts, live location sharing, and voice-activated triggers.
+    </p>
+
+    <div class="btn-group">
+      <button id="sosBtn" class="btn">
+        🚨 Send SOS Alert
+      </button>
+      <a href="feature.html" class="btn btn-secondary">
+        Explore Features →
+      </a>
+    </div>
+
+    <p id="result"></p>
+
+    <div class="alerts-section">
+      <h3>📡 Recent SOS Alerts</h3>
+      <ul id="sosList"></ul>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-number">1M+</div>
+        <div class="stat-label">Users Protected</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">&lt;3s</div>
+        <div class="stat-label">Alert Speed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">Active Monitoring</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">100+</div>
+        <div class="stat-label">Cities Covered</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">InstaSOS</div>
+  <div class="footer-links">
+    <a href="problem.html">Problem</a>
+    <a href="solution.html">Solution</a>
+    <a href="feature.html">Features</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <p>&copy; 2025 InstaSOS. Built for safety.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

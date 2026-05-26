@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact the InstaSOS team for support, partnerships, or inquiries about our women safety platform.">
+  <title>Contact Us — InstaSOS</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚨</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>InstaSOS</h1>
+    <div class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <nav id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="problem.html">Problem</a>
+      <a href="solution.html">Solution</a>
+      <a href="feature.html">Features</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="content">
+  <h2>Get in Touch</h2>
+  <p>
+    Have questions, feedback, or want to partner with us? 
+    We'd love to hear from you.
+  </p>
+
+  <div class="contact-wrapper">
+    <form class="contact-form glass-card" id="contactForm" onsubmit="return handleContact(event)">
+      <div class="form-group">
+        <label for="contactName">Your Name</label>
+        <input type="text" id="contactName" placeholder="Enter your name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="contactEmail">Email Address</label>
+        <input type="email" id="contactEmail" placeholder="your@email.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="contactMessage">Message</label>
+        <textarea id="contactMessage" placeholder="Tell us how we can help..." required></textarea>
+      </div>
+
+      <button type="submit" class="btn" style="width: 100%; justify-content: center;">
+        ✉️ Send Message
+      </button>
+
+      <p id="contactResult" style="text-align: center; margin-top: 8px;"></p>
+    </form>
+  </div>
+
+  <div class="contact-info">
+    <div class="glass-card contact-info-item">
+      <span class="icon">📧</span>
+      <h4>Email</h4>
+      <p>support@instasos.com</p>
+    </div>
+
+    <div class="glass-card contact-info-item">
+      <span class="icon">📞</span>
+      <h4>Emergency</h4>
+      <p>112 (India)</p>
+    </div>
+
+    <div class="glass-card contact-info-item">
+      <span class="icon">📍</span>
+      <h4>Location</h4>
+      <p>Visakhapatnam, India</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">InstaSOS</div>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="problem.html">Problem</a>
+    <a href="solution.html">Solution</a>
+    <a href="feature.html">Features</a>
+  </div>
+  <p>&copy; 2025 InstaSOS. Built for safety.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
