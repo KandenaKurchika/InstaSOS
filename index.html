@@ -56,8 +56,107 @@
 
     <p id="result"></p>
 
+    <!-- ===== FEATURE CONTROL PANEL ===== -->
+    <div class="feature-panel">
+      <h3 class="panel-title">⚡ Safety Features</h3>
+      <p class="panel-subtitle">Toggle features on/off to protect yourself</p>
+
+      <div class="feature-toggles-grid">
+
+        <!-- Voice Trigger -->
+        <div class="feature-toggle-card glass-card">
+          <div class="toggle-header">
+            <span class="toggle-icon">🎤</span>
+            <div class="toggle-info">
+              <h4>Voice Trigger</h4>
+              <p>Say "Help", "SOS", or "Emergency"</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="voiceToggle">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="toggle-status" id="voiceStatus">Tap to enable voice detection</div>
+        </div>
+
+        <!-- Shake Detection -->
+        <div class="feature-toggle-card glass-card">
+          <div class="toggle-header">
+            <span class="toggle-icon">📳</span>
+            <div class="toggle-info">
+              <h4>Shake to Alert</h4>
+              <p>Shake phone 3 times to trigger SOS</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="shakeToggle">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="toggle-status" id="shakeStatus">Tap to enable shake detection</div>
+        </div>
+
+        <!-- Camera Capture -->
+        <div class="feature-toggle-card glass-card">
+          <div class="toggle-header">
+            <span class="toggle-icon">📷</span>
+            <div class="toggle-info">
+              <h4>Auto Camera</h4>
+              <p>Capture photo evidence on SOS</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="cameraToggle">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="toggle-status" id="cameraStatus">Tap to enable camera capture</div>
+          <div id="cameraPreview"></div>
+        </div>
+
+        <!-- Live Location -->
+        <div class="feature-toggle-card glass-card">
+          <div class="toggle-header">
+            <span class="toggle-icon">📍</span>
+            <div class="toggle-info">
+              <h4>Live Location</h4>
+              <p>Real-time GPS tracking</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="locationToggle">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="toggle-status" id="locationStatus">Tap to enable location tracking</div>
+          <div id="locationDisplay"></div>
+        </div>
+
+      </div>
+
+      <!-- Safe Zones -->
+      <div class="safe-zone-section glass-card">
+        <div class="toggle-header" style="margin-bottom: 16px;">
+          <span class="toggle-icon">🛡️</span>
+          <div class="toggle-info">
+            <h4>Safe Zones</h4>
+            <p>Get alerted when leaving a safe area. Enable location first.</p>
+          </div>
+        </div>
+
+        <div class="zone-add-form">
+          <input type="text" id="zoneNameInput" placeholder="Zone name (e.g., Home, Office)" class="zone-input">
+          <input type="number" id="zoneRadiusInput" placeholder="Radius (m)" value="200" min="50" max="5000" class="zone-input zone-radius">
+          <button class="btn zone-add-btn" id="addZoneBtn">+ Add Zone</button>
+        </div>
+
+        <div id="safeZonesList"></div>
+      </div>
+    </div>
+
+    <!-- ===== RECENT ALERTS ===== -->
     <div class="alerts-section">
-      <h3>📡 Recent SOS Alerts</h3>
+      <div class="alerts-header">
+        <h3>📡 Recent SOS Alerts</h3>
+        <button class="btn-text" onclick="clearAllAlerts()">Clear All</button>
+      </div>
       <ul id="sosList"></ul>
     </div>
 
