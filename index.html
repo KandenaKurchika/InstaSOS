@@ -129,6 +129,41 @@
           <div id="locationDisplay"></div>
         </div>
 
+        <!-- Police Dispatch -->
+        <div class="feature-toggle-card glass-card">
+          <div class="toggle-header">
+            <span class="toggle-icon">🚓</span>
+            <div class="toggle-info">
+              <h4>Police Dispatch</h4>
+              <p>Send coordinates to police / 112</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="policeToggle" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="toggle-status" id="policeStatus">Ready to auto-dispatch SMS/payload</div>
+          <div class="dispatch-form" style="margin-top: 10px; display: flex; gap: 8px;">
+            <input type="text" id="emergencyPhone" value="112" class="zone-input" style="padding: 6px 10px; font-size: 0.8rem;" placeholder="Emergency No.">
+            <button class="btn" onclick="triggerDirectSMS()" style="padding: 6px 12px; font-size: 0.75rem; border-radius: var(--radius-sm); margin-top: 0; box-shadow: none;">Test SMS</button>
+          </div>
+        </div>
+
+        <!-- Nearest Station Finder -->
+        <div class="feature-toggle-card glass-card">
+          <div class="toggle-header">
+            <span class="toggle-icon">🗺️</span>
+            <div class="toggle-info">
+              <h4>Nearest Police Station</h4>
+              <p>Locate & route to closest station</p>
+            </div>
+          </div>
+          <div class="toggle-status" id="stationStatus">Locates nearest station via GPS</div>
+          <button class="btn btn-secondary" onclick="routeToNearestPolice()" style="width: 100%; padding: 10px; font-size: 0.85rem; border-radius: var(--radius-sm); margin-top: 12px;">
+            📍 Find Station on Maps
+          </button>
+        </div>
+
       </div>
 
       <!-- Safe Zones -->

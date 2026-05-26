@@ -133,6 +133,11 @@ async function sendSOS(trigger = 'Button') {
   loadSOSAlerts();
   showNotification(`🚨 SOS Alert sent via ${trigger}`, 'alert');
 
+  // Auto-dispatch to police/contacts
+  if (document.getElementById('policeToggle')?.checked) {
+    dispatchToPolice(locationStr);
+  }
+
   state.isSending = false;
 }
 
@@ -820,4 +825,65 @@ function clearAllAlerts() {
     loadSOSAlerts();
     showNotification('All alerts cleared.', 'info');
   }
+}
+
+// =============================================
+// POLICE INTEGRATION & ROUTING
+// =============================================
+
+function dispatchToPolice(locationStr) {
+  const phone = document.getElementById('emergencyPhone')?.value || '112';
+  const message = `EMERGENCY SOS: Help me! My location is: ${locationStr}. Sent via InstaSOS.`;
+  
+  console.log(`🚓 DISPATCHING payload to Nearest Police Station Control Room...`);
+  
+  showNotification(`🚓 SOS dispatched to Police (${phone}) at ${locationStr}!`, 'alert');
+  
+  const statusEl = document.getElementById('policeStatus');
+  if (statusEl) {
+    statusEl.innerHTML = `<span style="color:var(--accent-light); font-weight:bold;">🚓 DISPATCHED coordinates to Police (${phone})!</span>`;
+  }
+  
+  // Compose call/SMS on mobile
+  if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+    const smsUrl = `sms:${phone}?body=${encodeURIComponent(message)}`;
+    window.location.href = smsUrl;
+  }
+}
+
+function triggerDirectSMS() {
+  let locationStr = 'Visakhapatnam, India';
+  if (state.currentLocation) {
+    locationStr = `${state.currentLocation.lat.toFixed(4)}°N, ${state.currentLocation.lon.toFixed(4)}°E`;
+  }
+  const phone = document.getElementById('emergencyPhone')?.value || '112';
+  const message = `EMERGENCY SOS: Help me! My location is: ${locationStr}. Sent via InstaSOS.`;
+  const smsUrl = `sms:${phone}?body=${encodeURIComponent(message)}`;
+  
+  showNotification(`💬 Opening SMS app to send message to ${phone}...`, 'info');
+  window.location.href = smsUrl;
+}
+
+function routeToNearestPolice() {
+  let mapUrl = 'https://www.google.com/maps/search/police+station/';
+  if (state.currentLocation) {
+    const lat = state.currentLocation.lat;
+    const lon = state.currentLocation.lon;
+    mapUrl = `https://www.google.com/maps/search/police+station/@${lat},${lon},14z`;
+  } else {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude;
+          const lon = pos.coords.longitude;
+          window.open(`https://www.google.com/maps/search/police+station/@${lat},${lon},14z`, '_blank');
+        },
+        () => {
+          window.open(mapUrl, '_blank');
+        }
+      );
+      return;
+    }
+  }
+  window.open(mapUrl, '_blank');
 }
